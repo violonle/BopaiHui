@@ -56,7 +56,7 @@ function Brand() {
       </span>
       <span>
         <strong>博派会</strong>
-        <small>智能人脉关系平台</small>
+        <small>专注汽车行业交流协作</small>
       </span>
     </div>
   );
@@ -239,12 +239,12 @@ function DesktopFooter() {
   return (
     <footer className="desktop-site-footer">
       <a className="desktop-site-footer__brand" href="/home" aria-label="博派会首页">
-        <img src="/logo.png" alt="" />
-        <span><strong>博派会</strong><small>新能源汽车产业职业协作平台</small></span>
+        <img src="/logo-footer-gray.png" alt="" />
+        <span><strong>博派会</strong><small>连接汽车产业，发现可信合作</small></span>
       </a>
       <div className="desktop-site-footer__content">
         <nav aria-label="页脚链接"><a href="/home">关于博派会</a><a href="/home">帮助中心</a><a href="/home">联系我们</a></nav>
-        <small>© 2026 博派会 · 新能源汽车产业职业协作平台</small>
+        <small>© 2026 博派会 · 连接汽车产业，发现可信合作</small>
       </div>
     </footer>
   );
