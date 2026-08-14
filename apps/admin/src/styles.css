@@ -194,7 +194,7 @@ kbd { padding: 2px 6px; color: var(--muted-2); border: 1px solid var(--border-st
 .auth-hero h1 { margin: 0; color: var(--foreground); font-size: 35px; font-weight: 680; letter-spacing: -.045em; }
 .auth-hero p { margin: 11px 0 0; color: var(--muted); font-size: 12px; }
 .auth-login-zone { width: min(920px, 100%); margin: 50px auto 0; padding: 0 0 35px; border-bottom: 1px solid var(--border); }
-.auth-form-wrap { width: min(820px, 100%); margin: 0 auto; }
+.auth-form-wrap { width: min(640px, 100%); margin: 0 auto; }
 .auth-form-heading { text-align: center; }
 .auth-heading-mark { display: grid; width: 42px; height: 42px; margin: 0 auto; place-items: center; color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 14%, var(--border)); border-radius: 12px; background: var(--info-bg); }
 .auth-form-heading h2 { margin: 14px 0 5px; color: var(--foreground); font-size: 22px; font-weight: 680; letter-spacing: -.035em; }
