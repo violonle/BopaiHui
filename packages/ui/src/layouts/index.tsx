@@ -25,13 +25,14 @@ import { useEffect, useState } from 'react';
 const primaryItems = [
   { label: '首页', icon: Home, href: '/home' },
   { label: '发现', icon: Compass, href: '/discover' },
-  { label: '话题 & 动态', icon: MessageCircleMore, href: '/dynamics' },
-  { label: '合作机会', icon: BriefcaseBusiness, href: '/opportunities' },
-  { label: '全部人脉', icon: ContactRound, href: '/discover' },
-  { label: '合作进展', icon: Network, href: '/crm' },
-  { label: '消息中心', icon: MessageCircleMore, href: '/messages' },
-  { label: '我的收藏', icon: Star, href: '/collections' },
-  { label: '最近访问', icon: Clock3, href: '/collections?tab=recent' },
+  { label: '广场', icon: MessageCircleMore, href: '/dynamics' },
+  { label: '合作', icon: BriefcaseBusiness, href: '/opportunities' },
+  { label: '人脉', icon: ContactRound, href: '/discover?type=PEOPLE' },
+  { label: '项目', icon: BriefcaseBusiness, href: '/discover?type=PROJECTS' },
+  { label: '进展', icon: Network, href: '/crm' },
+  { label: '消息', icon: MessageCircleMore, href: '/messages' },
+  { label: '收藏', icon: Star, href: '/collections' },
+  { label: '最近', icon: Clock3, href: '/collections?tab=recent' },
 ] as const;
 
 const quickItems = [
@@ -73,7 +74,7 @@ function DesktopSidebar({ activeItem }: { activeItem: string }) {
         {primaryItems.map(({ label, icon: Icon, ...item }) => (
           <a
             data-requires-auth={
-              ['消息中心', '合作进展', '我的收藏', '最近访问'].includes(label)
+              ['消息', '进展', '收藏', '最近'].includes(label)
                 ? true
                 : undefined
             }
@@ -83,7 +84,7 @@ function DesktopSidebar({ activeItem }: { activeItem: string }) {
           >
             <Icon size={20} strokeWidth={1.8} />
             <span>{label}</span>
-            {label === '消息中心' && unread > 0 && <em>{unread}</em>}
+            {label === '消息' && unread > 0 && <em>{unread}</em>}
           </a>
         ))}
       </nav>

@@ -76,12 +76,35 @@ test.describe('应用壳层', () => {
     await expect(page).toHaveURL(/\/discover$/);
   });
 
-  test('PC 主菜单可进入话题与动态', async ({ page }) => {
+  test('PC 主菜单按统一信息架构展示并可进入广场', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1024 });
     await page.goto('/home');
     const mainNav = page.getByRole('navigation', { name: '主导航' });
-    await expect(mainNav.getByRole('link', { name: '话题 & 动态' })).toHaveAttribute('href', '/dynamics');
-    await mainNav.getByRole('link', { name: '话题 & 动态' }).click();
+    await expect(mainNav.getByRole('link')).toHaveText([
+      '首页',
+      '发现',
+      '广场',
+      '合作',
+      '人脉',
+      '项目',
+      '进展',
+      '消息',
+      '收藏',
+      '最近',
+    ]);
+    await expect(mainNav.getByRole('link', { name: '广场' })).toHaveAttribute('href', '/dynamics');
+    await expect(mainNav.getByRole('link', { name: '合作' })).toHaveAttribute('href', '/opportunities');
+    await expect(mainNav.getByRole('link', { name: '人脉' })).toHaveAttribute('href', '/discover?type=PEOPLE');
+    await expect(mainNav.getByRole('link', { name: '项目' })).toHaveAttribute('href', '/discover?type=PROJECTS');
+    await expect(mainNav.getByRole('link', { name: '进展' })).toHaveAttribute('href', '/crm');
+    await expect(mainNav.getByRole('link', { name: '消息' })).toHaveAttribute('href', '/messages');
+    await mainNav.getByRole('link', { name: '人脉' }).click();
+    await expect(page).toHaveURL(/\/discover\?type=PEOPLE$/);
+    await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '人脉' })).toHaveClass(/is-active/);
+    await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '项目' }).click();
+    await expect(page).toHaveURL(/\/discover\?type=PROJECTS$/);
+    await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '项目' })).toHaveClass(/is-active/);
+    await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '广场' }).click();
     await expect(page).toHaveURL(/\/dynamics$/);
     await expect(page.getByRole('heading', { name: '话题 & 动态' })).toBeVisible();
   });
@@ -91,8 +114,8 @@ test.describe('应用壳层', () => {
     await page.goto('/home');
     const quickLinks = page.locator('.quick-links');
     await expect(quickLinks.getByRole('link', { name: '找项目' })).toHaveAttribute('href', '/discover?type=PROJECTS');
-    await expect(page.getByRole('link', { name: '我的收藏' })).toHaveAttribute('href', '/collections');
-    await expect(page.getByRole('link', { name: '最近访问' })).toHaveAttribute('href', '/collections?tab=recent');
+    await expect(page.getByRole('link', { name: '收藏' })).toHaveAttribute('href', '/collections');
+    await expect(page.getByRole('link', { name: '最近' })).toHaveAttribute('href', '/collections?tab=recent');
   });
 
   test('H5 消息与合作机会底部导航的我的入口均进入个人页', async ({ page }) => {

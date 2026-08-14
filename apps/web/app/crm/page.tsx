@@ -1,0 +1,1 @@
+import { AppShell } from '@bopaihui/ui/layouts';import { CrmScreen } from './screen';export default function Page(){return <AppShell activeItem="进展" contentClassName="crm-content" hideMobileHeader hideMobileNavigation><CrmScreen/></AppShell>}

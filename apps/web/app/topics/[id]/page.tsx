@@ -1,0 +1,1 @@
+import { AppShell } from '@bopaihui/ui/layouts';import { TopicScreen } from './screen';export default async function Page({params}:{params:Promise<{id:string}>}){return <AppShell activeItem="广场" contentClassName="topic-content" hideMobileHeader><TopicScreen id={(await params).id}/></AppShell>}
