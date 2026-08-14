@@ -64,7 +64,7 @@ export function IdentityForm() {
       <section className="p01-desktop" aria-label="身份选择 PC">
         <header className="p01-desktop-header">
           <Link className="p01-desktop-brand" href="/" aria-label="博派会首页">
-            <span className="p01-brand-mark"><Image src="/logo.png" alt="" width={39} height={44} /></span>
+            <span className="p01-brand-mark"><Image src="/logo.png" alt="" width={44} height={44} /></span>
             <strong>博派会</strong>
           </Link>
           <p>已有账号？ <Link href="/login">去登录</Link></p>
