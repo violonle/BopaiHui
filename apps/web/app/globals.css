@@ -1043,25 +1043,29 @@ button {
   display: inline-flex;
   min-height: 36px;
   align-items: center;
+  padding: 6px 10px;
   color: #155eef;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .02em;
+  font-weight: 400;
+  letter-spacing: .01em;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
 
 .auth-entry::after {
-  margin-left: 6px;
-  content: '→';
-  font-size: 16px;
-  transition: transform .2s ease;
+  content: none;
 }
 
 .auth-entry:hover {
-  color: #004eeb;
+  color: #0b4ec4;
+  border-color: #d8e5ff;
+  background: #f1f5ff;
 }
 
-.auth-entry:hover::after {
-  transform: translateX(2px);
+.auth-entry:focus-visible {
+  outline: 2px solid rgb(21 94 239 / 35%);
+  outline-offset: 2px;
 }
 
 .app-content {

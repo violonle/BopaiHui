@@ -20,6 +20,12 @@ test('全局标题、PC footer 和品牌 Logo 统一', async ({ page }) => {
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('border-radius', '0px');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('box-shadow', 'none');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('object-fit', 'contain');
+  await expect(page.locator('.auth-entry')).toHaveCSS('font-weight', '400');
+  await expect(page.locator('.auth-entry')).toHaveCSS('border-radius', '8px');
+  await expect(page.locator('.auth-entry')).toHaveCSS('border-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('.auth-entry')).toHaveJSProperty('textContent', '注册 / 登录');
+  await expect(page.locator('.auth-entry')).toHaveCSS('display', 'flex');
+  expect(await page.locator('.auth-entry').evaluate((element) => getComputedStyle(element, '::after').content)).toBe('none');
 
   await page.goto('/login');
   await expect(page.locator('.login-topbar-mark')).toHaveCSS('border-radius', '0px');
