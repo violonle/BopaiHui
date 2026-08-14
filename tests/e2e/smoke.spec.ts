@@ -15,9 +15,12 @@ test('全局标题、PC footer 和品牌 Logo 统一', async ({ page }) => {
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveAttribute('src', '/logo.png');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveJSProperty('naturalWidth', 1326);
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('border-radius', '0px');
+  await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('box-shadow', 'none');
+  await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('object-fit', 'contain');
 
   await page.goto('/login');
   await expect(page.locator('.login-topbar-mark')).toHaveCSS('border-radius', '0px');
+  await expect(page.locator('.login-topbar-mark')).toHaveCSS('box-shadow', 'none');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/home');

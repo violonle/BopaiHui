@@ -57,13 +57,13 @@
     display: grid;
     width: 36px;
     height: 36px;
-    color: #fff;
+    color: transparent;
     border-radius: 0;
-    background: #155eef;
+    background: transparent;
     place-items: center;
   }
 
-  .setup-brand img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .setup-brand img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
   .setup-brand strong { display: grid; gap: 2px; font-size: 18px; letter-spacing: -.04em; }
   .setup-brand small { color: #98a2b3; font-size: 10px; font-weight: 400; letter-spacing: 0; }
 
@@ -581,7 +581,7 @@
 .login-topbar,.login-stage,.login-footer { position: relative; z-index: 1; }
 .login-topbar { display: flex; width: 100%; height: 76px; align-items: center; align-self: stretch; justify-content: space-between; padding: 0 44px; border-bottom: 1px solid #e7ecf4; background: rgb(255 255 255 / 86%); backdrop-filter: blur(16px); }
 .login-topbar-brand { display: flex; align-items: center; gap: 11px; }.login-topbar-brand > span:last-child { display: grid; gap: 2px; }.login-topbar-brand strong { font-size: 21px; letter-spacing: -.04em; }.login-topbar-brand small { color: #98a2b3; font-size: 11px; }
-.login-topbar-mark { display: grid; width: 40px; height: 40px; color: #fff; border-radius: 0; background: linear-gradient(145deg, #2d73f5, #155eef); box-shadow: 0 8px 20px rgb(21 94 239 / 20%); place-items: center; }
+.login-topbar-mark { display: grid; width: 40px; height: 40px; color: transparent; border-radius: 0; background: transparent; box-shadow: none; place-items: center; }
 .login-topbar-actions { display: flex; align-items: center; gap: 22px; color: #667085; font-size: 13px; }.login-topbar-actions a { display: inline-flex; align-items: center; gap: 4px; color: #155eef; font-weight: 600; }.login-topbar-actions a:hover { color: #004eeb; }
 .login-stage { display: flex; width: min(560px, calc(100% - 48px)); align-items: center; margin: 0 auto; padding: 48px 0 30px; flex: 1; flex-direction: column; }
 .login-intro { text-align: center; }.login-eyebrow { color: #155eef; font-size: 10px; font-weight: 700; letter-spacing: .18em; }.login-intro h1 { margin: 14px 0 10px; font-size: 34px; letter-spacing: -.045em; line-height: 1.25; }.login-intro h1 em { color: #155eef; font-style: normal; }.login-intro > p { margin: 0 0 27px; color: #667085; font-size: 15px; line-height: 1.7; }
@@ -623,8 +623,8 @@ body {
 
 .auth-prompt-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; padding: 20px; background: rgb(15 23 42 / 38%); backdrop-filter: blur(3px); place-items: center; }
 .auth-prompt { width: min(100%, 388px); padding: 22px; color: #101828; border: 1px solid #e4eaf4; border-radius: 16px; background: #fff; box-shadow: 0 24px 80px rgb(16 24 40 / 20%); }
-.auth-prompt-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }.auth-prompt-brand { display: flex; align-items: center; gap: 10px; }.auth-prompt-brand > span:last-child { display: grid; gap: 2px; }.auth-prompt-brand strong { color: #1d2939; font-size: 13px; }.auth-prompt-brand small { color: #98a2b3; font-size: 10px; }.auth-prompt-mark { display: grid; width: 36px; height: 36px; color: #155eef; border-radius: 0; background: #edf3ff; place-items: center; }
-.auth-prompt-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.auth-prompt-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }.auth-prompt-brand { display: flex; align-items: center; gap: 10px; }.auth-prompt-brand > span:last-child { display: grid; gap: 2px; }.auth-prompt-brand strong { color: #1d2939; font-size: 13px; }.auth-prompt-brand small { color: #98a2b3; font-size: 10px; }.auth-prompt-mark { display: grid; width: 36px; height: 36px; color: transparent; border-radius: 0; background: transparent; place-items: center; }
+.auth-prompt-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 .auth-prompt h2 { margin: 0; font-size: 20px; letter-spacing: -.2px; }.auth-prompt p { margin: 11px 0 23px; color: #667085; font-size: 13px; line-height: 1.75; }
 .auth-prompt-close { display: grid; width: 30px; height: 30px; padding: 0; color: #98a2b3; border: 0; border-radius: 8px; background: transparent; place-items: center; }.auth-prompt-close:hover { color: #344054; background: #f5f7fa; }
 .auth-prompt-actions { display: flex; align-items: center; gap: 14px; }.auth-prompt-actions button { border: 0; font-size: 13px; }.auth-prompt-primary { min-width: 114px; height: 40px; color: #fff; border-radius: 8px !important; background: #155eef; font-weight: 600; }.auth-prompt-primary:hover { background: #004eeB; }.auth-prompt-actions .auth-prompt-secondary { padding: 0; color: #667085; background: transparent; }.auth-prompt-actions .auth-prompt-secondary:hover { color: #344054; }
@@ -703,14 +703,14 @@ a {
   display: grid;
   width: 40px;
   height: 40px;
-  color: #fff;
+  color: transparent;
   border-radius: 0;
-  background: linear-gradient(145deg, #2d73f5, #155eef);
-  box-shadow: 0 8px 20px rgb(21 94 239 / 20%);
+  background: transparent;
+  box-shadow: none;
   place-items: center;
 }
 
-.login-topbar-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.login-topbar-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 
 .login-topbar-actions { display: flex; align-items: center; gap: 22px; color: #667085; font-size: 13px; }
 .login-topbar-actions a { display: inline-flex; align-items: center; gap: 4px; color: #155eef; font-weight: 600; }
@@ -838,10 +838,10 @@ button {
 .brand__mark,
 .login-brand-mark {
   display: grid;
-  color: white;
-  background: linear-gradient(145deg, #1966ff, #0a43d0);
+  color: transparent;
+  background: transparent;
   place-items: center;
-  box-shadow: 0 8px 20px rgb(21 94 239 / 22%);
+  box-shadow: none;
 }
 
 .brand__mark {
@@ -851,7 +851,7 @@ button {
   overflow: hidden;
 }
 
-.brand__mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.brand__mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 
 .brand > span:last-child {
   display: flex;
@@ -1082,9 +1082,9 @@ button {
 .desktop-site-footer__brand img {
   width: 34px;
   height: 34px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 0;
-  box-shadow: 0 5px 14px rgb(21 94 239 / 15%);
+  box-shadow: none;
 }
 
 .desktop-site-footer__brand span,
@@ -3183,16 +3183,16 @@ button {
     display: grid;
     width: 44px;
     height: 44px;
-    color: #fff;
+    color: transparent;
     overflow: hidden;
     border-radius: 0;
-    background: linear-gradient(145deg, #2677ff, #0756df);
-    box-shadow: 0 7px 14px rgb(18 96 243 / 18%);
+    background: transparent;
+    box-shadow: none;
     font: 800 34px/1 "Arial Rounded MT Bold", Arial, sans-serif;
     place-items: center;
   }
 
-  .p01-brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .p01-brand-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 
   .p01-desktop-content {
     position: relative;
