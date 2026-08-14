@@ -13,6 +13,10 @@ test('后台登录页使用单一整体登录画布', async ({ page }) => {
   await expect(page.locator('.auth-shell')).toHaveCSS('box-shadow', 'none');
   expect((await page.locator('.auth-shell').boundingBox())?.width).toBeGreaterThan(900);
   expect((await page.locator('.auth-form-wrap').boundingBox())?.width).toBeLessThan(700);
+  const submitBox = await page.locator('.auth-submit').boundingBox();
+  const capabilitiesBox = await page.locator('.auth-capabilities').boundingBox();
+  expect(capabilitiesBox?.width).toBeCloseTo(submitBox?.width ?? 0, 0);
+  expect(Math.abs((capabilitiesBox?.x ?? 0) - (submitBox?.x ?? 0))).toBeLessThan(1);
   expect(await page.locator('.auth-page').evaluate((element) => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
   const fields = page.locator('.auth-form-wrap form > label');
   const identifierBox = await fields.nth(0).boundingBox();
