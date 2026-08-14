@@ -244,7 +244,7 @@ function DesktopFooter() {
       </a>
       <div className="desktop-site-footer__content">
         <nav aria-label="页脚链接"><a href="/home">关于博派会</a><a href="/home">帮助中心</a><a href="/home">联系我们</a></nav>
-        <small>© 2026 博派会 · 连接汽车产业，发现可信合作</small>
+        <small>© 2026 博派会 · 新能源汽车行业社交与协作平台</small>
       </div>
     </footer>
   );

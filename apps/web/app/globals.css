@@ -855,18 +855,28 @@ button {
 
 .brand > span:last-child {
   display: flex;
+  width: max-content;
+  min-width: 100px;
   flex-direction: column;
   gap: 3px;
 }
 
 .brand strong {
+  display: block;
+  width: 100%;
   font-size: 21px;
   line-height: 1;
+  letter-spacing: .12em;
+  text-align: justify;
+  text-align-last: justify;
 }
 
 .brand small {
+  display: block;
+  width: 100%;
   color: #7c899c;
   font-size: 10px;
+  white-space: nowrap;
 }
 
 .desktop-nav,

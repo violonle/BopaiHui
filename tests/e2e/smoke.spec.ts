@@ -16,7 +16,7 @@ test('全局标题、PC footer 和品牌 Logo 统一', async ({ page }) => {
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveAttribute('src', '/logo-footer-gray.png');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveJSProperty('naturalWidth', 578);
   await expect(page.locator('.desktop-site-footer__brand')).toContainText('连接汽车产业，发现可信合作');
-  await expect(page.locator('.desktop-site-footer__content')).toContainText('连接汽车产业，发现可信合作');
+  await expect(page.locator('.desktop-site-footer__content')).toContainText('© 2026 博派会 · 新能源汽车行业社交与协作平台');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('border-radius', '0px');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('box-shadow', 'none');
   await expect(page.locator('.desktop-site-footer__brand img')).toHaveCSS('object-fit', 'contain');
