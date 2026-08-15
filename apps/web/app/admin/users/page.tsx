@@ -1,0 +1,1 @@
+import { AppShell } from '@bopaihui/ui/layouts'; import { UsersScreen } from './users-screen'; export default function Page(){return <AppShell activeItem="设置" contentClassName="stage6-content" hideMobileHeader hideMobileNavigation><UsersScreen/></AppShell>}

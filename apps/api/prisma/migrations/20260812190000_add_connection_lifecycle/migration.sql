@@ -1,0 +1,7 @@
+ALTER TYPE "ConnectionStatus" ADD VALUE 'EXCHANGED' AFTER 'ACCEPTED';
+
+ALTER TABLE "Connection"
+ADD COLUMN "reason" TEXT,
+ADD COLUMN "introduction" TEXT,
+ADD COLUMN "respondedAt" TIMESTAMP(3),
+ADD COLUMN "exchangedAt" TIMESTAMP(3);

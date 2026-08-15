@@ -1,0 +1,2 @@
+import { analyticsEventNames } from '@bopaihui/contracts';import { IsIn,IsOptional,IsString,MaxLength } from 'class-validator';
+export class AnalyticsEventDto{@IsIn(analyticsEventNames)name!:string;@IsOptional()@IsString()@MaxLength(40)source?:string;@IsString()@IsIn(['P01','P02','P03','P04','P05','P06','P07','P08'])page!:string;@IsOptional()@IsString()@MaxLength(40)objectType?:string;@IsOptional()@IsString()@MaxLength(80)objectId?:string;@IsOptional()@IsString()@MaxLength(40)position?:string;@IsOptional()@IsIn(['SUCCESS','FAILURE','CANCELLED'])result?:string;}

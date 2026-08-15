@@ -1,0 +1,3 @@
+export const analyticsEventNames = ['VIEW_IDENTITY','IDENTITY_SAVED','VIEW_PREFERENCES','PREFERENCES_SAVED','AUTH_LOGIN_SUCCEEDED','INITIAL_MATCHES_VIEWED','VIEW_HOME','RADAR_OPENED','SHORTCUT_CLICKED','DYNAMIC_OPENED','OPPORTUNITY_OPENED','SEARCH_SUBMITTED','SEARCH_RESULT_OPENED','PROFILE_VIEWED','CONNECTION_REQUESTED','VIEW_OPPORTUNITY_CREATE','OPPORTUNITY_PUBLISHED','OPPORTUNITY_MATCHES_VIEWED','VIEW_MESSAGES','MESSAGE_SENT'] as const;
+export type AnalyticsEventName = typeof analyticsEventNames[number];
+export type AnalyticsEventInput={name:AnalyticsEventName;source?:string;page:string;objectType?:string;objectId?:string;position?:string;result?:'SUCCESS'|'FAILURE'|'CANCELLED'};

@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bopaihui
+      POSTGRES_USER: bopaihui
+      POSTGRES_PASSWORD: bopaihui
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bopaihui -d bopaihui"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "55432:5432"
+    volumes:
+      - bopaihui-postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "56379:6379"
+
+  object-storage:
+    image: minio/minio:RELEASE.2025-07-23T15-54-02Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: bopaihui
+      MINIO_ROOT_PASSWORD: bopaihui-private-storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "59000:9000"
+      - "59001:9001"
+    volumes:
+      - bopaihui-object-storage:/data
+
+  object-storage-init:
+    image: minio/mc:RELEASE.2025-07-21T05-28-08Z
+    depends_on:
+      object-storage:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["mc alias set local http://object-storage:9000 bopaihui bopaihui-private-storage && mc mb --ignore-existing local/bopaihui-private"]
+
+volumes:
+  bopaihui-postgres:
+  bopaihui-object-storage:

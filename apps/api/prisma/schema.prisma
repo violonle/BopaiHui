@@ -1,0 +1,1060 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum ContentStatus {
+  VISIBLE
+  HIDDEN
+  ARCHIVED
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  BLOCKED
+  COMPLETED
+  CANCELLED
+}
+
+enum ProjectRisk {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IntegrationType {
+  LLM
+  SMS
+  EMAIL
+}
+
+enum IntegrationHealth {
+  UNCONFIGURED
+  HEALTHY
+  DEGRADED
+  ERROR
+}
+
+enum IdentityType {
+  INDIVIDUAL
+  BUSINESS
+  ACADEMIC
+}
+
+enum Seniority {
+  UNDER_ONE
+  ONE_TO_THREE
+  THREE_TO_FIVE
+  FIVE_TO_TEN
+  TEN_PLUS
+}
+
+enum CompanyStatus {
+  PENDING
+  VERIFIED
+}
+
+enum CompanyVerificationMaterialType {
+  APPLICATION
+  LICENSE
+}
+
+enum CompanyMembershipRole {
+  ADMIN
+  MEMBER
+}
+
+enum CompanyMembershipStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+}
+
+enum CompanyInvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  REVOKED
+  EXPIRED
+}
+
+enum PreferenceKind {
+  SUPPLY
+  DEMAND
+  INTEREST
+}
+
+enum ConnectionStatus {
+  PENDING
+  ACCEPTED
+  EXCHANGED
+  REJECTED
+  BLOCKED
+}
+
+enum RecommendationFeedbackType {
+  HELPFUL
+  NOT_RELEVANT
+  HIDE
+}
+
+enum ContactVisibility {
+  PRIVATE
+  CONNECTIONS
+  PUBLIC
+}
+
+enum OpportunityType {
+  COOPERATION
+  TALENT
+  SUPPLY
+  INVESTMENT
+}
+
+enum OpportunityStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+  EXPIRED
+}
+
+enum OpportunityVisibility {
+  PUBLIC
+  CONNECTIONS
+  PRIVATE
+}
+
+enum IntroductionStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum IntroductionUrgency {
+  NORMAL
+  URGENT
+  VERY_URGENT
+}
+
+enum ConversationType {
+  DIRECT
+  INTRODUCTION
+}
+
+enum MessageKind {
+  TEXT
+  SYSTEM
+}
+
+enum MessageCategory {
+  INTERACTIONS
+  CONTACTS
+  OPPORTUNITIES
+  SYSTEM
+}
+
+enum VerificationType {
+  CORPORATE_EMAIL
+  BADGE_CARD
+  PEER_INVITATION
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DataVisibility {
+  PUBLIC
+  REGISTERED
+  CONNECTIONS
+  SELF
+}
+
+enum ReportTargetType {
+  USER
+  COMPANY
+  OPPORTUNITY
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+enum ModerationAction {
+  NONE
+  WARNING
+  CONTENT_REMOVED
+  USER_SUSPENDED
+}
+
+enum CrmStage {
+  INITIAL_CONTACT
+  NEEDS_CONFIRMED
+  SOLUTION_DISCUSSION
+  COMMERCIAL_NEGOTIATION
+  WON
+  ARCHIVED
+}
+
+enum CrmFollowUpType {
+  CALL
+  MEETING
+  PROPOSAL
+  NOTE
+}
+
+enum ClosedBetaPhase {
+  PILOT
+  EXPANDED
+}
+
+enum ClosedBetaCohortStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+}
+
+enum UsabilityTaskType {
+  FIND_PERSON
+  PUBLISH_NEED
+  SELECT_CONTACT
+}
+
+enum UsabilityTaskStatus {
+  ASSIGNED
+  STARTED
+  COMPLETED
+  ABANDONED
+}
+
+enum SavedItemType {
+  PERSON
+  COMPANY
+  OPPORTUNITY
+}
+
+enum DynamicType {
+  TEXT
+  COMPANY
+  OPPORTUNITY
+}
+
+model User {
+  id                             String                     @id @default(cuid())
+  phone                          String                     @unique
+  email                          String?                    @unique
+  passwordHash                   String?
+  status                         UserStatus                 @default(ACTIVE)
+  createdAt                      DateTime                   @default(now())
+  updatedAt                      DateTime                   @updatedAt
+  roles                          UserRole[]
+  sessions                       Session[]
+  profile                        Profile?
+  companiesCreated               Company[]                  @relation("CompanyCreator")
+  companyVerificationsSubmitted  CompanyVerification[]      @relation("CompanyVerificationApplicant")
+  companyVerificationsReviewed   CompanyVerification[]      @relation("CompanyVerificationReviewer")
+  companyMemberships             CompanyMembership[]        @relation("CompanyMembershipUser")
+  membershipsInvited             CompanyMembership[]        @relation("CompanyMembershipInviter")
+  membershipsApproved            CompanyMembership[]        @relation("CompanyMembershipApprover")
+  companyInvitationsSent         CompanyInvitation[]        @relation("CompanyInvitationInviter")
+  companyInvitationsReceived     CompanyInvitation[]        @relation("CompanyInvitationInvitee")
+  companyInvitationsAccepted     CompanyInvitation[]        @relation("CompanyInvitationAccepter")
+  preferences                    ProfilePreference[]
+  connectionsRequested           Connection[]               @relation("ConnectionRequester")
+  connectionsReceived            Connection[]               @relation("ConnectionRecipient")
+  recommendationFeedback         RecommendationFeedback[]   @relation("FeedbackOwner")
+  recommendationFeedbackReceived RecommendationFeedback[]   @relation("FeedbackCandidate")
+  opportunities                  Opportunity[]
+  introductionsRequested         Introduction[]             @relation("IntroductionRequester")
+  introductionsTargeted          Introduction[]             @relation("IntroductionTarget")
+  introductionsMediated          Introduction[]             @relation("IntroductionIntermediary")
+  conversationMemberships        ConversationParticipant[]
+  messagesSent                   Message[]
+  messagePreference              MessagePreference?
+  messageCenterItems             MessageCenterItem[]
+  verifications                  ProfessionalVerification[] @relation("VerificationApplicant")
+  verificationsReviewed          ProfessionalVerification[] @relation("VerificationReviewer")
+  auditLogs                      AuditLog[]                 @relation("AuditActor")
+  privacySetting                 PrivacySetting?
+  blocksCreated                  UserBlock[]                @relation("Blocker")
+  blocksReceived                 UserBlock[]                @relation("Blocked")
+  reportsCreated                 Report[]                   @relation("Reporter")
+  reportsReviewed                Report[]                   @relation("ReportReviewer")
+  invitationsCreated             Invitation[]               @relation("InvitationCreator")
+  invitationAttribution          InvitationAttribution?
+  crmRecordsOwned                CrmRecord[]                @relation("CrmOwner")
+  crmRecordsAsContact            CrmRecord[]                @relation("CrmContact")
+  crmFollowUps                   CrmFollowUp[]
+  analyticsEvents                AnalyticsEvent[]
+  closedBetaCohortsCreated       ClosedBetaCohort[]         @relation("ClosedBetaCreator")
+  closedBetaParticipations       ClosedBetaParticipant[]
+  usabilityTasks                 UsabilityTaskAssignment[]
+  savedItems                     SavedItem[]
+  recentVisits                   RecentVisit[]
+  dynamicsCreated                Dynamic[]
+  topicsCreated                  Topic[]
+  topicReplies                   TopicReply[]
+  adminRoleAssignments           AdminRoleAssignment[]      @relation("AdminRoleAssignee")
+  adminRoleAssignmentsGranted    AdminRoleAssignment[]      @relation("AdminRoleAssigner")
+  projectsOwned                  Project[]                  @relation("ProjectOwner")
+}
+
+model SavedItem {
+  id         String        @id @default(cuid())
+  userId     String
+  targetType SavedItemType
+  targetId   String
+  createdAt  DateTime      @default(now())
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, targetType, targetId])
+  @@index([userId, createdAt])
+}
+
+model RecentVisit {
+  id         String        @id @default(cuid())
+  userId     String
+  targetType SavedItemType
+  targetId   String
+  visitedAt  DateTime      @default(now())
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, targetType, targetId])
+  @@index([userId, visitedAt])
+}
+
+model Dynamic {
+  id            String        @id @default(cuid())
+  authorId      String
+  type          DynamicType   @default(TEXT)
+  content       String
+  status        ContentStatus @default(VISIBLE)
+  reviewedById  String?
+  reviewedAt    DateTime?
+  companyId     String?
+  opportunityId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  author        User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  company       Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  opportunity   Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([type, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model Topic {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  type         String        @default("行业讨论")
+  description  String
+  tags         String[]      @default([])
+  status       ContentStatus @default(VISIBLE)
+  reviewedById String?
+  reviewedAt   DateTime?
+  createdById  String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  createdBy    User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  replies      TopicReply[]
+
+  @@index([updatedAt])
+}
+
+model TopicReply {
+  id        String   @id @default(cuid())
+  topicId   String
+  authorId  String
+  content   String
+  createdAt DateTime @default(now())
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([topicId, createdAt])
+}
+
+model AdminRole {
+  id          String                @id @default(cuid())
+  code        String                @unique
+  name        String
+  description String?
+  permissions String[]              @default([])
+  active      Boolean               @default(true)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  assignments AdminRoleAssignment[]
+
+  @@index([active, updatedAt])
+}
+
+model AdminRoleAssignment {
+  userId       String
+  roleId       String
+  assignedById String
+  createdAt    DateTime  @default(now())
+  user         User      @relation("AdminRoleAssignee", fields: [userId], references: [id], onDelete: Cascade)
+  role         AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  assignedBy   User      @relation("AdminRoleAssigner", fields: [assignedById], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+  @@index([roleId, createdAt])
+}
+
+model Invitation {
+  id           String                  @id @default(cuid())
+  code         String                  @unique
+  source       String
+  createdById  String
+  maxUses      Int
+  uses         Int                     @default(0)
+  expiresAt    DateTime
+  createdAt    DateTime                @default(now())
+  createdBy    User                    @relation("InvitationCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  attributions InvitationAttribution[]
+
+  @@index([createdById, createdAt])
+}
+
+model InvitationAttribution {
+  userId       String     @id
+  invitationId String
+  acceptedAt   DateTime   @default(now())
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, acceptedAt])
+}
+
+model PrivacySetting {
+  userId                   String         @id
+  profileVisibility        DataVisibility @default(PUBLIC)
+  careerVisibility         DataVisibility @default(REGISTERED)
+  contactVisibility        DataVisibility @default(CONNECTIONS)
+  currentCompanyVisibility DataVisibility @default(PUBLIC)
+  historyCompanyVisibility DataVisibility @default(REGISTERED)
+  jobSeekingVisibility     DataVisibility @default(SELF)
+  opportunityVisibility    DataVisibility @default(CONNECTIONS)
+  visitHistoryVisibility   DataVisibility @default(SELF)
+  hideOnlineStatus         Boolean        @default(false)
+  hideVisitHistory         Boolean        @default(true)
+  searchable               Boolean        @default(true)
+  allowDataExport          Boolean        @default(true)
+  updatedAt                DateTime       @updatedAt
+  user                     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserBlock {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+model Report {
+  id             String           @id @default(cuid())
+  reporterId     String
+  targetType     ReportTargetType
+  targetId       String
+  reason         String
+  description    String?
+  status         ReportStatus     @default(PENDING)
+  action         ModerationAction @default(NONE)
+  resolutionNote String?
+  reviewedById   String?
+  reviewedAt     DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  reporter       User             @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reviewer       User?            @relation("ReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+}
+
+model ProfessionalVerification {
+  id              String                 @id @default(cuid())
+  applicantId     String
+  type            VerificationType
+  statement       String
+  corporateEmail  String?
+  peerInviterId   String?
+  status          VerificationStatus     @default(PENDING)
+  rejectionReason String?
+  reviewedById    String?
+  reviewedAt      DateTime?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  applicant       User                   @relation("VerificationApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+  reviewer        User?                  @relation("VerificationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  materials       VerificationMaterial[]
+
+  @@index([applicantId, createdAt])
+  @@index([status, createdAt])
+}
+
+model VerificationMaterial {
+  id             String                   @id @default(cuid())
+  verificationId String
+  objectKey      String                   @unique
+  createdAt      DateTime                 @default(now())
+  verification   ProfessionalVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  resource   String
+  resourceId String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([resource, resourceId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model MessageCenterItem {
+  id        String          @id @default(cuid())
+  userId    String
+  category  MessageCategory
+  title     String
+  body      String
+  actionUrl String?
+  important Boolean         @default(false)
+  readAt    DateTime?
+  createdAt DateTime        @default(now())
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, category, readAt, createdAt])
+}
+
+model MessagePreference {
+  userId        String  @id
+  interactions  Boolean @default(true)
+  contacts      Boolean @default(true)
+  opportunities Boolean @default(true)
+  system        Boolean @default(true)
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Introduction {
+  id             String              @id @default(cuid())
+  requesterId    String
+  targetId       String
+  intermediaryId String
+  need           String
+  reason         String
+  note           String?
+  generatedCopy  String?
+  urgency        IntroductionUrgency @default(NORMAL)
+  status         IntroductionStatus  @default(PENDING)
+  respondedAt    DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  requester      User                @relation("IntroductionRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  target         User                @relation("IntroductionTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  intermediary   User                @relation("IntroductionIntermediary", fields: [intermediaryId], references: [id], onDelete: Cascade)
+  conversation   Conversation?
+
+  @@index([intermediaryId, status, createdAt])
+  @@index([requesterId, createdAt])
+}
+
+model Conversation {
+  id             String                    @id @default(cuid())
+  type           ConversationType
+  introductionId String?                   @unique
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+  introduction   Introduction?             @relation(fields: [introductionId], references: [id], onDelete: SetNull)
+  participants   ConversationParticipant[]
+  messages       Message[]
+}
+
+model ConversationParticipant {
+  conversationId String
+  userId         String
+  joinedAt       DateTime     @default(now())
+  lastReadAt     DateTime?
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId, joinedAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  senderId       String
+  kind           MessageKind  @default(TEXT)
+  content        String
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model Connection {
+  id            String           @id @default(cuid())
+  requesterId   String
+  recipientId   String
+  opportunityId String?
+  status        ConnectionStatus @default(PENDING)
+  reason        String?
+  introduction  String?
+  respondedAt   DateTime?
+  exchangedAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  requester     User             @relation("ConnectionRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  recipient     User             @relation("ConnectionRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  opportunity   Opportunity?     @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@unique([requesterId, recipientId])
+  @@index([recipientId, status])
+  @@index([opportunityId, createdAt])
+}
+
+model RecommendationFeedback {
+  id          String                     @id @default(cuid())
+  userId      String
+  candidateId String
+  type        RecommendationFeedbackType
+  createdAt   DateTime                   @default(now())
+  updatedAt   DateTime                   @updatedAt
+  user        User                       @relation("FeedbackOwner", fields: [userId], references: [id], onDelete: Cascade)
+  candidate   User                       @relation("FeedbackCandidate", fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, candidateId])
+  @@index([candidateId])
+}
+
+model Profile {
+  id                   String            @id @default(cuid())
+  userId               String            @unique
+  identityType         IdentityType?
+  name                 String?
+  username             String?           @unique
+  avatarUrl            String?
+  companyId            String?
+  jobTitle             String?
+  city                 String?
+  seniority            Seniority?
+  industryTags         String[]          @default([])
+  onboardingStep       Int               @default(1)
+  preferencesSkippedAt DateTime?
+  bio                  String?
+  function             String?
+  contactEmail         String?
+  contactWechat        String?
+  contactVisibility    ContactVisibility @default(CONNECTIONS)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company              Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  experiences          Experience[]
+
+  @@index([companyId])
+}
+
+model Experience {
+  id          String    @id @default(cuid())
+  profileId   String
+  companyName String
+  title       String
+  startedAt   DateTime
+  endedAt     DateTime?
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, startedAt])
+}
+
+model ProfilePreference {
+  id        String         @id @default(cuid())
+  userId    String
+  kind      PreferenceKind
+  key       String
+  label     String?
+  isCustom  Boolean        @default(false)
+  position  Int
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, key])
+  @@index([userId, kind, position])
+}
+
+model Company {
+  id             String                @id @default(cuid())
+  name           String                @unique
+  normalizedName String                @unique
+  city           String?
+  industryTags   String[]              @default([])
+  status         CompanyStatus         @default(PENDING)
+  createdById    String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  createdBy      User?                 @relation("CompanyCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  profiles       Profile[]
+  opportunities  Opportunity[]
+  description    String?
+  website        String?
+  employeeRange  String?
+  foundedAt      DateTime?
+  crmRecords     CrmRecord[]
+  dynamics       Dynamic[]
+  verifications  CompanyVerification[]
+  memberships    CompanyMembership[]
+  invitations    CompanyInvitation[]
+  projects       Project[]
+
+  @@index([normalizedName])
+}
+
+model CompanyVerification {
+  id              String                        @id @default(cuid())
+  companyId       String
+  applicantId     String
+  statement       String
+  status          VerificationStatus            @default(PENDING)
+  rejectionReason String?
+  reviewedById    String?
+  reviewedAt      DateTime?
+  createdAt       DateTime                      @default(now())
+  updatedAt       DateTime                      @updatedAt
+  company         Company                       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  applicant       User                          @relation("CompanyVerificationApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+  reviewer        User?                         @relation("CompanyVerificationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  materials       CompanyVerificationMaterial[]
+
+  @@index([companyId, createdAt])
+  @@index([status, createdAt])
+  @@index([applicantId, status])
+}
+
+model CompanyVerificationMaterial {
+  id             String                          @id @default(cuid())
+  verificationId String
+  type           CompanyVerificationMaterialType
+  objectKey      String                          @unique
+  createdAt      DateTime                        @default(now())
+  verification   CompanyVerification             @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+
+  @@unique([verificationId, type])
+  @@index([verificationId, createdAt])
+}
+
+model CompanyMembership {
+  id           String                  @id @default(cuid())
+  companyId    String
+  userId       String
+  role         CompanyMembershipRole   @default(MEMBER)
+  status       CompanyMembershipStatus @default(PENDING)
+  invitedById  String?
+  approvedById String?
+  appliedAt    DateTime                @default(now())
+  approvedAt   DateTime?
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  company      Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user         User                    @relation("CompanyMembershipUser", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy    User?                   @relation("CompanyMembershipInviter", fields: [invitedById], references: [id], onDelete: SetNull)
+  approvedBy   User?                   @relation("CompanyMembershipApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@unique([companyId, userId])
+  @@index([companyId, status])
+  @@index([userId, status])
+}
+
+model CompanyInvitation {
+  id           String                  @id @default(cuid())
+  companyId    String
+  inviteeId    String?
+  code         String                  @unique
+  role         CompanyMembershipRole   @default(MEMBER)
+  status       CompanyInvitationStatus @default(PENDING)
+  invitedById  String
+  acceptedById String?
+  expiresAt    DateTime
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  company      Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  inviter      User                    @relation("CompanyInvitationInviter", fields: [invitedById], references: [id], onDelete: Cascade)
+  invitee      User?                   @relation("CompanyInvitationInvitee", fields: [inviteeId], references: [id], onDelete: SetNull)
+  accepter     User?                   @relation("CompanyInvitationAccepter", fields: [acceptedById], references: [id], onDelete: SetNull)
+
+  @@index([companyId, status])
+  @@index([inviteeId, status])
+}
+
+model Opportunity {
+  id                  String                @id @default(cuid())
+  authorId            String
+  companyId           String?
+  title               String
+  description         String
+  type                OpportunityType
+  tags                String[]              @default([])
+  targetRoles         String[]              @default([])
+  targetCompanyTypes  String[]              @default([])
+  city                String?
+  status              OpportunityStatus     @default(DRAFT)
+  visibility          OpportunityVisibility @default(PUBLIC)
+  budgetMin           Int?
+  budgetMax           Int?
+  expiresAt           DateTime?
+  publishedAt         DateTime?
+  closedAt            DateTime?
+  removedAt           DateTime?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  author              User                  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  company             Company?              @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  crmRecords          CrmRecord[]
+  connectionResponses Connection[]
+  dynamics            Dynamic[]
+  projects            Project[]
+
+  @@index([status, createdAt])
+  @@index([visibility, status, expiresAt])
+  @@index([companyId])
+}
+
+model Project {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  name          String
+  description   String?
+  companyId     String?
+  opportunityId String?
+  ownerId       String?
+  status        ProjectStatus @default(PLANNING)
+  progress      Int           @default(0)
+  budget        Int?
+  risk          ProjectRisk   @default(LOW)
+  startsAt      DateTime?
+  endsAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  company       Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  opportunity   Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  owner         User?         @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([status, updatedAt])
+  @@index([ownerId, status])
+  @@index([companyId])
+}
+
+model IntegrationConfig {
+  id              String            @id @default(cuid())
+  type            IntegrationType
+  name            String
+  provider        String
+  enabled         Boolean           @default(false)
+  config          Json
+  encryptedSecret String?
+  secretHint      String?
+  health          IntegrationHealth @default(UNCONFIGURED)
+  lastCheckedAt   DateTime?
+  updatedById     String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  models          AiModel[]
+
+  @@unique([type, name])
+  @@index([type, enabled, updatedAt])
+}
+
+model AiModel {
+  id            String            @id @default(cuid())
+  integrationId String
+  modelKey      String
+  displayName   String
+  capabilities  String[]          @default([])
+  contextWindow Int?
+  enabled       Boolean           @default(true)
+  isDefault     Boolean           @default(false)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  integration   IntegrationConfig @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+
+  @@unique([integrationId, modelKey])
+  @@index([integrationId, enabled])
+}
+
+model CrmRecord {
+  id              String        @id @default(cuid())
+  ownerId         String
+  companyId       String?
+  contactId       String?
+  opportunityId   String?
+  title           String
+  stage           CrmStage      @default(INITIAL_CONTACT)
+  estimatedAmount Int?
+  priority        Boolean       @default(false)
+  nextAction      String?
+  nextActionAt    DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  owner           User          @relation("CrmOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  company         Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contact         User?         @relation("CrmContact", fields: [contactId], references: [id], onDelete: SetNull)
+  opportunity     Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  followUps       CrmFollowUp[]
+
+  @@index([ownerId, stage, updatedAt])
+  @@index([ownerId, priority, nextActionAt])
+}
+
+model CrmFollowUp {
+  id        String          @id @default(cuid())
+  recordId  String
+  authorId  String
+  type      CrmFollowUpType
+  summary   String
+  createdAt DateTime        @default(now())
+  record    CrmRecord       @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  author    User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([recordId, createdAt])
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  name       String
+  source     String?
+  page       String
+  objectType String?
+  objectId   String?
+  position   String?
+  result     String?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([name, createdAt])
+  @@index([userId, createdAt])
+}
+
+model ClosedBetaCohort {
+  id           String                  @id @default(cuid())
+  name         String
+  phase        ClosedBetaPhase
+  status       ClosedBetaCohortStatus  @default(DRAFT)
+  targetSize   Int
+  startsAt     DateTime
+  endsAt       DateTime
+  createdById  String
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  createdBy    User                    @relation("ClosedBetaCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  participants ClosedBetaParticipant[]
+
+  @@index([status, startsAt])
+}
+
+model ClosedBetaParticipant {
+  cohortId    String
+  userId      String
+  joinedAt    DateTime                  @default(now())
+  consentedAt DateTime?
+  withdrawnAt DateTime?
+  cohort      ClosedBetaCohort          @relation(fields: [cohortId], references: [id], onDelete: Cascade)
+  user        User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks       UsabilityTaskAssignment[]
+
+  @@id([cohortId, userId])
+  @@index([userId, joinedAt])
+}
+
+model UsabilityTaskAssignment {
+  id                String                @id @default(cuid())
+  cohortId          String
+  userId            String
+  type              UsabilityTaskType
+  status            UsabilityTaskStatus   @default(ASSIGNED)
+  startedAt         DateTime?
+  completedAt       DateTime?
+  durationSeconds   Int?
+  searchTerms       String[]              @default([])
+  explanationRating Int?
+  resultObjectId    String?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  participant       ClosedBetaParticipant @relation(fields: [cohortId, userId], references: [cohortId, userId], onDelete: Cascade)
+  user              User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([cohortId, userId, type])
+  @@index([cohortId, status, type])
+  @@index([userId, status])
+}
+
+model UserRole {
+  userId String
+  role   Role
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+}
+
+model VerificationCode {
+  id          String    @id @default(cuid())
+  phone       String
+  codeHash    String
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  attempts    Int       @default(0)
+  requestedAt DateTime  @default(now())
+
+  @@index([phone, requestedAt])
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String
+  accessTokenHash  String    @unique
+  refreshTokenHash String    @unique
+  accessExpiresAt  DateTime
+  refreshExpiresAt DateTime
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  revokedAt        DateTime?
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+}

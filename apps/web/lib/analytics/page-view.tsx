@@ -1,0 +1,4 @@
+'use client';
+import type{AnalyticsEventInput}from'@bopaihui/contracts';import{usePathname}from'next/navigation';import{useEffect}from'react';import{track}from'./client';
+const pages:Array<[RegExp,AnalyticsEventInput]>=[[/^\/onboarding\/identity/,{name:'VIEW_IDENTITY',page:'P01'}],[/^\/onboarding\/preferences/,{name:'VIEW_PREFERENCES',page:'P02'}],[/^\/onboarding\/matches/,{name:'INITIAL_MATCHES_VIEWED',page:'P03'}],[/^\/home/,{name:'VIEW_HOME',page:'P04'}],[/^\/people\//,{name:'PROFILE_VIEWED',page:'P06'}],[/^\/opportunities\/new/,{name:'VIEW_OPPORTUNITY_CREATE',page:'P07'}],[/^\/messages/,{name:'VIEW_MESSAGES',page:'P08'}]];
+export function AnalyticsPageView(){const path=usePathname();useEffect(()=>{const match=pages.find(([pattern])=>pattern.test(path));if(match)void track(match[1])},[path]);return null}
